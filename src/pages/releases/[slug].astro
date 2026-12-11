@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { release, allReleases } = Astro.props;
-const { title, year, label, with: collaborator, description, cover, coverAlt, spotifyUrl } =
+const { title, year, label, album, with: collaborator, description, cover, coverAlt, spotifyUrl } =
   release.data;
 
 const trackSpotifyUrl = spotifyUrl ?? SPOTIFY_URL;
@@ -35,6 +35,7 @@ const jsonLd = {
   ...(collaborator ? { contributor: { '@type': 'Person', name: collaborator } } : {}),
   inAlbum: {
     '@type': 'MusicRelease',
+    ...(album ? { name: album } : {}),
     recordLabel: {
       '@type': 'Organization',
       name: label,
@@ -90,6 +91,14 @@ const jsonLd = {
               <div class="flex justify-between gap-6 border-b border-line py-3">
                 <dt class="meta text-paper/50">With</dt>
                 <dd class="meta text-right">{collaborator}</dd>
+              </div>
+            )
+          }
+          {
+            album && (
+              <div class="flex justify-between gap-6 border-b border-line py-3">
+                <dt class="meta text-paper/50">Album</dt>
+                <dd class="meta text-right">{album}</dd>
               </div>
             )
           }

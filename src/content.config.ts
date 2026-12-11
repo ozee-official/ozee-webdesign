@@ -9,6 +9,7 @@ const releases = defineCollection({
     year: z.number(),
     order: z.number(),
     label: z.string(),
+    album: z.string().optional(),
     type: z.enum(['original', 'collaboration', 'remix']),
     with: z.string().optional(),
     tagline: z.string(),

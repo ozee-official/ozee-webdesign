@@ -7,7 +7,11 @@ import { labelLinks } from '../data/labels';
 const releases = (await getCollection('releases')).sort((a, b) => b.data.order - a.data.order);
 const latest = releases[0];
 const recent = releases.slice(1, 7);
-const labels = [...new Set(releases.map((release) => release.data.label))].filter(
+const labels = [
+  ...new Set(
+    releases.flatMap((release) => release.data.label.split('/').map((part) => part.trim()))
+  ),
+].filter(
   (label) => !['Official Remix', 'Self-Release'].includes(label)
 );
 const tickerItems = latest
@@ -124,6 +128,12 @@ const jsonLd = {
                 <div class="flex justify-between gap-6 border-b border-line py-3">
                   <dt class="meta text-paper/50">With</dt>
                   <dd class="meta text-right">{latest.data.with}</dd>
+                </div>
+              )}
+              {latest.data.album && (
+                <div class="flex justify-between gap-6 border-b border-line py-3">
+                  <dt class="meta text-paper/50">Album</dt>
+                  <dd class="meta text-right">{latest.data.album}</dd>
                 </div>
               )}
               <div class="flex justify-between gap-6 border-b border-line py-3">
